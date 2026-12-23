@@ -36,18 +36,20 @@ func _physics_process(_delta: float) -> void:
 		
 	move_and_slide()
 
-func _on_robot_1_body_entered(_body: Node) -> void:
-	for i in get_slide_collision_count():
-		var collision = get_slide_collision(i)
-		if(collision.get_collider().name != "Sol1"):
-			print ("J'ai touché " + collision.get_collider().name)
-			count.text = str(score + 1) + " - Gagné !"
-			velocity.y = JUMP_VELOCITY * 1.5
-
 func _on_robot_2_body_entered(_body: Node) -> void:
 	for i in get_slide_collision_count():
 		var collision = get_slide_collision(i)
 		if(collision.get_collider().name != "Sol1"):
 			print ("J'ai touché " + collision.get_collider().name)
+			score +=1
+			count.text = str(score) + " - Gagné !"
+			velocity.y = JUMP_VELOCITY * 1.5
+
+func _on_robot_1_body_entered(_body: Node) -> void:
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i)
+		if(collision.get_collider().name != "Sol1"):
+			print ("J'ai touché " + collision.get_collider().name)
 			rotate_z(90)
-			count.text = str(score - 1) + " - Perdu !"
+			score -= 1
+			count.text = str(score) + " - Perdu !"

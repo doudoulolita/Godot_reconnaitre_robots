@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://gx4prvsjw0bf"]
+
+[ext_resource type="PackedScene" uid="uid://dbsqyy6p8tajr" path="res://Modeles/poste_bug_01.glb" id="1_idov3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pe210"]
+size = Vector3(1, 1.0159912, 1.0648193)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mr1e5"]
+size = Vector3(1.3328857, 1.3936157, 0.81225586)
+
+[node name="Poste_Bug" type="StaticBody3D" unique_id=960789296]
+collision_layer = 16
+collision_mask = 15
+
+[node name="poste_bug_01" parent="." unique_id=411168911 instance=ExtResource("1_idov3")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1795738349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49725342, -0.25958252)
+shape = SubResource("BoxShape3D_pe210")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1501853105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014099121, 0.7027283, 0.9822185)
+shape = SubResource("BoxShape3D_mr1e5")

@@ -1,17 +1,16 @@
 [gd_scene format=3 uid="uid://ivumsebjqw21"]
 
 [ext_resource type="Script" uid="uid://dgpih82gg2wy5" path="res://Scripts/image_robot_1.gd" id="1_goc3s"]
-[ext_resource type="Texture2D" uid="uid://cb1iohsc18bes" path="res://Textures/nao_silhouette.png" id="1_nnvjn"]
+[ext_resource type="Texture2D" uid="uid://bkvwbpfahdyxt" path="res://Textures/Pepper_model10b_silhouette.png" id="2_goc3s"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_pe210"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_cqp8o"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_goc3s"]
 transparency = 1
-albedo_texture = ExtResource("1_nnvjn")
-uv1_scale = Vector3(1.71, 1.71, 1.71)
-uv1_offset = Vector3(0.665, 0.63, 0)
+albedo_texture = ExtResource("2_goc3s")
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mr1e5"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_jv8p5"]
+size = Vector3(0.99072266, 1.6743164, 0.33789063)
 
 [node name="ImageRobot1" type="CharacterBody3D" unique_id=2044550226]
 collision_layer = 2
@@ -19,8 +18,10 @@ collision_mask = 13
 script = ExtResource("1_goc3s")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1417587699]
-mesh = SubResource("CapsuleMesh_pe210")
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, 0, 0, 0)
+mesh = SubResource("PlaneMesh_cqp8o")
 surface_material_override/0 = SubResource("StandardMaterial3D_goc3s")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=548486432]
-shape = SubResource("CapsuleShape3D_mr1e5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004638672, 0.024658203, -0.016601563)
+shape = SubResource("BoxShape3D_jv8p5")
